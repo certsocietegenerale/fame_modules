@@ -263,13 +263,13 @@ class Joe(ProcessingModule):
             self.add_ioc(ioc)
 
     def extract_graph(self, report):
-        graph = report.find(id="behaviorGraph")
+        graph = report.find(id="behavior-graph-canvas")
         if graph is not None:
             graph = graph.find("svg")
             self.results["graph"] = str(graph)
 
     def extract_conf(self, report):
-        conf = report.find(id="malware-configurationColl")
+        conf = report.find(id="malware-configuration-panel")
         if conf is not None and conf.code is not None:
             conf = conf.code.string
             self.results["conf"] = conf
